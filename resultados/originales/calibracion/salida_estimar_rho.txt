@@ -1,0 +1,91 @@
+estimar_rho.m - salida
+Datos: datos_propuesta_D/wbes_csv/Argentina_2006_2010_2017.csv
+
+Filas leidas: 3108
+
+=== 1. DESCRIPTIVOS ===
+N por ronda en cada paso (cada paso exige los anteriores):
+ronda     total    manuf     d2>0    n2e>0     VA>0    n7a>0  recortado
+2006       1063      653      624      515      504      393        387
+2010       1054      791      730      658      642      471        463
+2017        991      650      568      433      430      198        196
+Firmas sacadas por el recorte en cada punta: 3, 4, 1
+
+Anio fiscal en la ronda 2017 (firmas validas): FY2016 = 157, FY2017 = 41, imputadas 2016 por faltante = 0
+Sector tomado de a4b (d1a2 faltante o negativo), firmas validas por ronda: 2, 0, 0
+Firmas validas con sector fuera de manufactura (ISIC 2 digitos < 15 o > 37): 0, 2, 0
+
+Celdas (ronda x anio fiscal): celdas propias con >= 5 firmas, firmas en "resto", firmas totales
+  ronda 2006 FY2005:   7 celdas,   0 firmas en resto,  393 firmas
+  ronda 2010 FY2009:  13 celdas,  17 firmas en resto,  471 firmas
+  ronda 2017 FY2016:  10 celdas,  12 firmas en resto,  157 firmas
+  ronda 2017 FY2017:   3 celdas,  17 firmas en resto,   41 firmas
+Total de firmas en "resto de manufactura": 46
+
+x = log(VA/k)            media     desvio      N
+  2006 sin corregir       0.3891    1.2849    393
+  2006 corr.+recorte      0.0034    1.1721    387
+  2010 sin corregir       1.0200    1.3763    471
+  2010 corr.+recorte     -0.0113    1.2287    463
+  2017 sin corregir       0.4635    1.4641    198
+  2017 corr.+recorte      0.0057    1.3275    196
+
+=== 2. PARES ===
+P1 2006-2010: N = 129; h: media 4.0000, min 4, max 4
+  cambiaron de sector a 2 digitos: 15 de 129 (0 con algun sector tomado de a4b)
+P2 2010-2017: N = 61; h: media 7.1639, min 7, max 8
+  cambiaron de sector a 2 digitos: 14 de 61 (0 con algun sector tomado de a4b)
+  P2 por anio fiscal 2017: FY2016 (h=7) = 51, FY2017 (h=8) = 10
+
+muestra                        N      h     corr   IC_inf   IC_sup    rho_h  rho_inf  rho_sup
+P1 2006-2010                 129  4.000   0.1285  -0.0453   0.2948   0.5988      NaN   0.7369
+P2 2010-2017 (h medio)        61  7.164   0.1914  -0.0635   0.4228   0.7939      NaN   0.8868
+P2 solo FY2016 (h=7)          51  7.000   0.1317  -0.1493   0.3930   0.7485      NaN   0.8751
+P2 solo FY2017 (h=8)          10  8.000   0.5371  -0.1398   0.8719   0.9252      NaN   0.9830
+(rho_inf = NaN significa que el extremo inferior del IC de corr es <= 0)
+
+=== 3. CORRECCION POR ERROR DE MEDICION ===
+corr_P1 = 0.1285, corr_P2 = 0.1914, hP2 = 7.1639, c2/c1 = 1.4890
+rho_ratio = NaN, kappa = NaN (codigo 2: 0 ok, 1 corr<=0, 2 ratio>=1)
+Variante con P2 solo FY2016 (h=7 exacto): corr = 0.1317, rho_ratio = NaN, kappa = NaN
+
+Bootstrap: 2000 replicas
+  replicas con corr_P1 <= 0 o corr_P2 <= 0 (codigo 1): 225
+  replicas con ratio >= 1, rho >= 1 (codigo 2): 1192
+  replicas con rho definido en (0,1): 583
+  percentiles 2.5 / 50 / 97.5
+    corr_P1           -0.0470   0.1296   0.3062
+    corr_P2           -0.0381   0.1927   0.4162
+    rho_ratio (A)      0.4198   0.8585   0.9961   [A: solo replicas con rho definido]
+    kappa (A)          0.1045   0.3687   7.5714
+    rho_ratio (B)      0.0000   1.0000   1.0000   [B: todas, censurando rho=1 si ratio>=1 y rho=0 si alguna corr<=0]
+  P(rho_ratio > 0.9) en el bootstrap (tratamiento B): 0.7070
+
+=== 4. ROBUSTEZ ===
+variante                        N1    N2  corr_P1  corr_P2     hP2    rho_4  rho_hP2  rho_rat    kappa   IC95 rho_rat (A)  cod1  cod2
+principal                      129    61   0.1285   0.1914  7.1639   0.5988   0.7939      NaN      NaN   [0.4198, 0.9961]   225  1192
+(a) sin recorte                131    62   0.1846   0.1648  7.1613   0.6555   0.7774   0.9647   0.2132   [0.3735, 0.9941]   198   877
+(b) sin sector                 128    61   0.1328   0.2753  7.1639   0.6037   0.8352      NaN      NaN   [0.5356, 0.9954]   154  1546
+(c) ponderada wmedian          129    61   0.0072   0.4116  7.1639   0.2917   0.8834      NaN      NaN   [0.5368, 0.9989]   908  1059
+(rho_4 = corr_P1^(1/4); rho_hP2 = corr_P2^(1/hP2); IC por bootstrap de 2000 replicas, solo replicas con rho definido)
+
+(d) Firmas en las tres rondas: N = 22
+    matriz de correlaciones de x corregido (2006, 2010, 2017):
+        1.0000   0.1029   0.2642
+        0.1029   1.0000   0.0576
+        0.2642   0.0576   1.0000
+    h medios: 2006-2010 = 4, 2010-2017 = 7.0909, 2006-2017 = 11.0909
+    rho_h: 2006-2010 = 0.5664, 2010-2017 = 0.6686, 2006-2017 = 0.8869
+    rho_ratio con (2006-2010, 2010-2017) = 0.8287, kappa = 0.2182
+    rho_ratio con (2006-2010, 2006-2017) = NaN, kappa = NaN
+
+=== 5. CHEQUEO CON DATOS SIMULADOS (rho = 0.9, kappa = 0.7) ===
+(i) N = 5000 por par
+    h=4: corr = 0.4487 (teorica 0.4593); corr^(1/4) = 0.8184 (sesgado hacia abajo por el ruido)
+    h=7: corr = 0.3327 (teorica 0.3348); corr^(1/7) = 0.8545
+    rho_ratio = 0.9052, kappa = 0.6684
+    rho_corr vs corrcoef: 0.4486634197 vs 0.4486634197; con pesos iguales a 3: 0.4486634197
+(ii) Monte Carlo, 1000 muestras con N1 = 129, N2 = 61 y los h de P2 de los datos (h medio 7.1639)
+    rho definido en 732 de 1000 (codigo 1: 23, codigo 2: 245)
+    rho_ratio: percentiles 2.5 / 50 / 97.5 = 0.4854 / 0.8600 / 0.9894 (entre las definidas)
+    kappa:     percentiles 2.5 / 50 / 97.5 = 0.3799 / 0.9223 / 9.4658

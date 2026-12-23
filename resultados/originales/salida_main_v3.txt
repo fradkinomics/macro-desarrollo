@@ -1,0 +1,63 @@
+PARAMETROS: alpha 0.456, delta 0.0364, beta 0.822590, lambda 1.144; rho 0.90, sigma 0.87719298 (= 0,40/alpha); grilla 80 tipos, 6 sd abajo, barrera 1.645 sd
+   Episodios: s = [0.405   0.671    0.35   0.225   0.103       1   0.446   0.942 0.04732]; d = [1  3  2  3  1  3  3  3  2]; q = 0.2500; blanco 5.73% (S-W 1997-2002, t a t+2)
+
+(1) ESTADO ESTACIONARIO SIN CRISIS (tolerancia 1e-10)
+   uniforme, K = 1                    interior,   139 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   uniforme, K = 0,2                  interior,   140 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   uniforme, K = 10                   interior,   135 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   todo en el tipo menos productivo   interior,   147 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   todo en el tipo mas productivo     interior,   136 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   Maxima diferencia entre los cinco W*: 2.3e-11
+   Momentos: K 16.1313; Y 8.9172; K/Y 1.8090 (blanco de beta 1,809); TFP 0.5546; r -1.771%; pi 0.0335
+   Producen: 57.53% de la poblacion (tipo marginal = 21-esimo desde arriba, usa 16.9% de su capacidad), con 87.41% de la riqueza
+   10% mas talentoso (masa exacta 0.0790): 25.68% de la riqueza
+
+(2) PROCESO DE z EN LA GRILLA (bajo su distribucion estacionaria g)
+   Persistencia efectiva de log z (= de log A): 0.8778 (teorica 0.90)
+   Desvio estacionario de log z: 1.7991 (sin truncar 2.0124)
+   Desvio de las innovaciones de log A = alpha*log z: residuo de la proyeccion lineal 0.3929; E[Var(log A'|z)]^(1/2) 0.3920; teorico alpha*sigma = 0.4000 (ACDL: 0,40)
+
+(3) RESULTADO PRINCIPAL (phi, quema y M de robustez_sigma_v2.m, verificados abajo)
+   Acoplamiento (phi 0.7113, 1000 pares): primer cruce max 146; vuelve a subir en 0 pares
+      ultimo anio con distancia >= tol 1e-08: max 146
+   Acoplamiento (phi 0.4195, 1000 pares): primer cruce max 142; vuelve a subir en 0 pares
+      ultimo anio con distancia >= tol 1e-08: max 142
+   Verificacion contra la calibracion guardada: perdida TFP 2.987500% vs 2.987500%; caida 5.730000% vs 5.730000%
+   phi = 0.419499; quema 150; 2000 economias de 48 anios
+   Caida 2001-03 (t a t+2): 5.7300% (blanco 5.73%; 1975 episodios); en diferencia logaritmica: 5.9007
+   Perdida de TFP:      2.988%  (e.e. 0.019 pp; la regla e.e. < 0.025 pp se aplica a este resultado, con phi recalibrado)
+   Perdida de producto: 5.415%  (e.e. 0.033 pp)
+   Tasa real: sin crisis -1.771%, media con crisis -2.103%
+   Frecuencias: inicios por anio 0.1883 (teorica q*(1-ocupacion) = 9/48 = 0.1875); anios con golpe 0.4390 (teorica 21/48 = 0.4375)
+   Perdida de TFP entre historias de 48 anios: p5 1.56%, mediana 2.98%, p95 4.41%
+   Distribucion con crisis (media en la ventana; p5-p95 entre economia-anio): riqueza de los tipos que producen a pleno en el EE 83.22% [77.25, 87.05] (EE 87.07%);
+      riqueza del 10% mas talentoso 23.80% [20.37, 25.78] (EE 25.68%)
+   Chequeo de quema (desde "todo en el tipo menos productivo", otra semilla): quema 150 -> 3.0168%; quema 300 -> 3.0168%
+   Semilla independiente: caida 5.734%; perdida TFP 2.982% (e.e. 0.020); producto 5.408%
+
+(4) CICLO HISTORICO (1975-2023 repetido; punto fijo del mapa de un ciclo)
+   phi principal 0.4195: 4 vueltas; perdida TFP 2.983%; producto 5.416%; caida 2001-03 7.19%
+   phi recalibrado dentro del ciclo 0.3460: 4 vueltas; perdida TFP 2.430%; producto 4.422%; caida 2001-03 5.73%
+
+(5) EJERCICIO ILUSTRATIVO: crisis 2001-03 (phi 0.4195, f anual 0.1658) desde el estado estacionario sin crisis
+   anio | TFP: dif. log x100 | variacion % | riqueza de los productores del EE % | riqueza 10% mas talentoso % | r % | distancia a W* (1/2 sum|w-w*|, %) | redistribucion directa del golpe al final del anio %
+   2000 |   0.000 |   0.000 |  87.07 |  25.68 |  -1.771 |   0.00 |  5.91
+   2001 |  -4.591 |  -4.487 |  82.06 |  22.73 |  -2.303 |   5.91 |  5.19
+   2002 |  -7.581 |  -7.301 |  78.90 |  21.01 |  -2.494 |   9.55 |  4.74
+   2003 |  -9.494 |  -9.057 |  76.90 |  19.98 |  -2.667 |  11.81 |  0.00
+   2004 |  -6.573 |  -6.362 |  79.38 |  21.66 |  -2.488 |   8.73 |  0.00
+   2005 |  -4.499 |  -4.399 |  81.37 |  22.89 |  -2.268 |   6.34 |  0.00
+   2006 |  -3.036 |  -2.990 |  82.92 |  23.79 |  -2.289 |   4.53 |  0.00
+   2007 |  -2.003 |  -1.983 |  84.11 |  24.44 |  -2.019 |   3.17 |  0.00
+   2008 |  -1.286 |  -1.278 |  84.99 |  24.89 |  -2.034 |   2.19 |  0.00
+   2009 |  -0.785 |  -0.782 |  85.64 |  25.21 |  -1.704 |   1.47 |  0.00
+   2010 |  -0.454 |  -0.453 |  86.10 |  25.43 |  -1.715 |   0.98 |  0.00
+   2011 |  -0.226 |  -0.226 |  86.43 |  25.57 |  -1.725 |   0.64 |  0.00
+   2012 |  -0.073 |  -0.073 |  86.67 |  25.67 |  -1.733 |   0.41 |  0.00
+   2013 |   0.027 |   0.027 |  86.84 |  25.73 |  -1.739 |   0.29 |  0.00
+   2014 |   0.090 |   0.090 |  86.96 |  25.76 |  -1.744 |   0.23 |  0.00
+   2015 |   0.127 |   0.127 |  87.04 |  25.78 |  -1.749 |   0.21 |  0.00
+   Caida 2000-2002 (mismo t a t+2 que el blanco): 7.3012%; redistribucion directa acumulada en los tres golpes: 15.84% de la riqueza
+   (redistribucion directa total si phi = 1 en un solo golpe: 35.66% = distancia entre W* y g*K)
+
+Tiempo total: 11 segundos

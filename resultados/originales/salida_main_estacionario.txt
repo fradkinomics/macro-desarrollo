@@ -1,0 +1,31 @@
+(1) ESTADO ESTACIONARIO SIN CRISIS (tolerancia 1e-10)
+   uniforme, K = 1                     146 iteraciones; K = 5.298392; TFP = 0.687933; r = 4.4753%
+   uniforme, K = 0,2                   147 iteraciones; K = 5.298392; TFP = 0.687933; r = 4.4753%
+   uniforme, K = 10                    136 iteraciones; K = 5.298392; TFP = 0.687933; r = 4.4753%
+   todo en el tipo menos productivo    157 iteraciones; K = 5.298392; TFP = 0.687933; r = 4.4753%
+   todo en el tipo mas productivo      140 iteraciones; K = 5.298392; TFP = 0.687933; r = 4.4753%
+   Maxima diferencia entre los cinco W*: 1.1e-09
+
+(2) Acoplamiento (phi = 0.7170; 200 historias x 5 condiciones iniciales; tol 1e-08):
+    anio en que la distancia cae debajo de tol: mediana 135, p95 143, maximo 155; vuelve a subir en 0 casos
+    Quema elegida B = 160 anios
+(4) M = 2000 economias: phi = 0.7113; caida 2001-03 = 5.730% (2049 episodios); perdida TFP = 3.641% (e.e. 0.023 pp)
+(2) Acoplamiento (phi = 0.7113; 200 historias x 5 condiciones iniciales; tol 1e-08):
+    anio en que la distancia cae debajo de tol: mediana 135, p95 143, maximo 155; vuelve a subir en 0 casos
+    La quema vigente (160 anios) alcanza: se detiene.
+
+
+RESULTADO PRINCIPAL (quema 160, 2000 economias de 48 anios, phi = 0.7113)
+   Perdida de TFP:      3.641%  (e.e. 0.023 pp)
+   Perdida de producto: 6.574%  (e.e. 0.038 pp)
+   Tasa real: sin crisis 4.475%, media con crisis 3.485%
+   Inicios de crisis por anio: 0.1880 (historico 9/48 = 0.1875); fraccion de anios en crisis 0.439 (historica 21/48 = 0.438)
+   Perdida de TFP entre historias de 48 anios: p5 2.00%, mediana 3.64%, p95 5.27%
+   Chequeo de quema (desde "todo en el tipo menos productivo"): perdida con quema 160 = 3.5882%, con quema 320 = 3.5882%
+   Semilla fuera de la calibracion: caida 2001-03 = 5.726%; perdida TFP = 3.601% (e.e. 0.022 pp); producto 6.508%
+
+(6) CICLO HISTORICO (1975-2023 repetido; punto fijo del mapa de un ciclo)
+   Con phi principal 0.7113: 5 vueltas; perdida TFP 3.692%; producto 6.681%; caida 2001-03 7.61%
+   Con phi recalibrado dentro del ciclo (0.5774): perdida TFP 2.927%; producto 5.313%; caida 2001-03 5.73%
+
+Tiempo total: 57 segundos

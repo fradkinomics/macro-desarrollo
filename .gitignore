@@ -1,0 +1,20 @@
+# Salidas que genera run_all.m en la computadora de cada usuario
+resultados/reproduccion/*
+!resultados/reproduccion/.gitkeep
+# Datos que no se redistribuyen
+datos/originales/wbes/*
+!datos/originales/wbes/LEEME.md
+datos/originales/laeven_valencia/*
+!datos/originales/laeven_valencia/LEEME.md
+# Auxiliares
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.asv
+*.m~
+octave-workspace
+.DS_Store
+Thumbs.db
+desktop.ini

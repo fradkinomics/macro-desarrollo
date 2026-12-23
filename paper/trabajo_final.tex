@@ -1,0 +1,464 @@
+% ------------------------------------------------------------------
+% Trabajo final. Macroeconomía del Desarrollo, Universidad de San Andrés
+% Compilar con pdflatex (dos pasadas). Archivos necesarios en la misma
+% carpeta: logo_udesa.jpg y trayectoria_paper.pdf
+% ------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage[sc]{mathpazo}
+\linespread{1.05}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=sc,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Macroeconomía del Desarrollo}}
+\fancyhead[R]{\small Martín A. Fradkin}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\hypersetup{
+  pdftitle={Volver a empezar: crisis recurrentes, crédito escaso y mala asignación del capital en la Argentina},
+  pdfauthor={Martín A. Fradkin}}
+
+\newcommand{\nota}[1]{\par\smallskip{\footnotesize\justifying #1\par}}
+\usepackage{ragged2e}
+
+\begin{document}
+
+% ------------------------------------------------------------ Portada
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+\includegraphics[width=0.7\textwidth]{logo_udesa.jpg}\\[1.8cm]
+{\scshape\Large Maestría en Economía\par}
+\vspace{0.4cm}
+{\scshape\large Macroeconomía del Desarrollo\par}
+\vspace{1.2cm}
+\rule{\linewidth}{0.5pt}\\[0.5cm]
+{\LARGE\bfseries Volver a empezar: crisis recurrentes, crédito escaso y mala asignación del capital en la Argentina\par}
+\vspace{0.35cm}
+\rule{\linewidth}{0.5pt}\\[1.4cm]
+{\large Martín A. Fradkin\par}
+\vfill
+{\large Profesor: Danilo Trupkin\par}
+\vspace{0.4cm}
+{Diciembre de 2026\par}
+\vspace*{0.5cm}
+\end{titlepage}
+
+% ------------------------------------------------------------ Índice
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+% ------------------------------------------------------------ Cuerpo
+\pagenumbering{arabic}
+
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+Cuando el crédito es escaso, un empresario productivo puede superar la restricción financiera ahorrando sus ganancias. Ese proceso lleva años, y la hipótesis de este trabajo es que en la Argentina las crisis recurrentes lo interrumpen. Para cuantificar su costo, se agrega al modelo de Moll (2014), en tiempo discreto, un proceso de crisis que redistribuye riqueza entre empresarios sin relación con su productividad, y se lo calibra con nueve episodios argentinos entre 1975 y 2022. En el largo plazo, la productividad total de los factores (TFP) de la economía con crisis es en promedio 2,99\% menor que la de la misma economía sin crisis, y el producto, 5,42\% menor.
+
+\section{Introducción}\label{sec:introduccion}
+
+Si un empresario no puede endeudarse, su productividad determina si le conviene producir, pero su riqueza limita la escala en la que puede hacerlo. Buera, Kaboski y Shin (2011, en adelante BKS) muestran que esa restricción reduce la TFP agregada. Moll (2014) agrega que la pérdida depende de cuánto dura la productividad de cada empresario. Quien es productivo durante muchos años acumula capital propio y necesita cada vez menos del crédito, de modo que el autofinanciamiento compensa una parte de la restricción. El argumento requiere que esa acumulación no se interrumpa. En la Argentina, donde las empresas reciben poco crédito, las crisis cambian la riqueza de los empresarios por razones que pueden ser ajenas a su productividad, como la moneda de sus deudas. Si esos cambios alejan la riqueza de los más productivos, después de cada crisis el autofinanciamiento tiene que volver a empezar.
+
+La pregunta de este trabajo es cuál es el costo de largo plazo de las crisis recurrentes que interrumpen el proceso de autofinanciamiento empresarial en una economía con restricciones financieras. La contribución consiste en incorporar al modelo de Moll un proceso de crisis redistributivas, calibrarlo para la Argentina y calcular el costo que agregan al que ya causa el crédito escaso. Solo se cuantifica el canal de asignación. En el modelo, las crisis no destruyen capital físico ni reducen de manera exógena la productividad agregada, por lo que el resultado es una cuantificación estructural, condicional a los supuestos y a la calibración, y no una estimación causal de su costo total.
+
+\medskip
+
+Entre 2016 y 2025, el crédito total a las empresas no financieras promedió 20,1\% del PIB en la Argentina, y el que otorgan los bancos, 6,0\% (BIS y BCRA). Con el modelo de Moll, la primera cifra implica que un empresario puede operar con 1,14 veces su riqueza, contra 4,15 en Estados Unidos. A esa escasez se suma la frecuencia de las crisis. Con los criterios de Laeven y Valencia (2020), extendidos hasta 2024, hubo nueve episodios de crisis bancaria, cambiaria o de deuda soberana iniciados entre 1975 y 2022, que en conjunto duraron 21 años.
+
+El episodio de 2001--03 es el único para el que este trabajo dispone de una medida directa de su efecto sobre la asignación de los recursos. Sandleris y Wright (2014) encuentran que, en las plantas manufactureras de más de diez trabajadores que continúan en la encuesta, la mala asignación le restó 5,73 puntos a la productividad entre 1997 y 2002.
+
+También hay evidencia de que la crisis transfirió riqueza. Kyska y Marengo (2006) revalúan los patrimonios financieros de diciembre de 2001 al tipo de cambio posterior a la devaluación, sin contar la pesificación, y obtienen pérdidas para el gobierno nacional y las empresas y ganancias para los hogares y el sector externo. Es un ejercicio sobre stocks previos a la crisis y no mide todos los cambios patrimoniales que ocurrieron. Brei y Charpe (2012) encuentran transferencias desde las empresas con deuda en dólares hacia sus acreedores en varios colapsos cambiarios latinoamericanos. Halac y Schmukler (2004) estiman que convertir los préstamos en dólares a un peso por dólar, y no al tipo de cambio de mercado, transfirió casi 32.000 millones de dólares a los deudores.
+
+Ninguno de estos trabajos relaciona las transferencias con la productividad de las empresas. La pesificación muestra que redistribuir riqueza no implica alejarla de los más productivos. En el modelo los productivos son deudores, y una medida que favoreció a ciertos deudores pudo operar en la dirección opuesta a la del mecanismo. Es, sin embargo, solo uno de los efectos patrimoniales de la crisis, y la devaluación que la precedió perjudicó a quienes debían en dólares. Que las crisis debiliten la relación entre riqueza y productividad es entonces una hipótesis, cuyas consecuencias cuantifica el modelo.
+
+\section{Modelo}\label{sec:modelo}
+
+\subsection{Entorno económico}\label{sec:entorno}
+
+La economía de referencia, sin crisis, sigue a Moll (2014) en tiempo discreto, con períodos de un año. Hay un continuo de empresarios de masa uno. Cada uno comienza el año $t$ con una riqueza $a_t$ y una productividad $z_t$, y maximiza $\mathbb{E}_0\sum_{t}\beta^{t}\log c_t$, donde $c_t$ es su consumo. Si usa $k$ unidades de capital y contrata $\ell$ unidades de trabajo al salario $w_t$, produce
+\begin{equation}
+y=(zk)^{\alpha}\ell^{1-\alpha}
+\label{eq:tecno}
+\end{equation}
+con rendimientos constantes a escala. El capital se deprecia a la tasa $\delta$. Los trabajadores ofrecen en conjunto $L=1$ unidades de trabajo, cualquiera sea el salario, y consumen todo lo que ganan. Como ellos no ahorran y la economía es cerrada, todo el capital pertenece a los empresarios.
+
+Cada empresario puede prestar su riqueza o endeudarse a la tasa $r_t$, con el límite
+\begin{equation}
+k_t\le\lambda a_t,\qquad \lambda\ge 1
+\label{eq:colateral}
+\end{equation}
+Con $\lambda=1$ solo usa capital propio, y cuanto mayor es $\lambda$, menos importa cuánta riqueza tiene. La productividad cambia de un año a otro de acuerdo con
+\begin{equation}
+\log z_{t+1}=\rho\log z_t+\sigma\varepsilon_{t+1},\qquad \varepsilon_{t+1}\sim\mathcal{N}(0,1)
+\label{eq:ar1}
+\end{equation}
+con shocks independientes entre empresarios. El parámetro $\rho$ mide la persistencia. Para resolver el modelo, el proceso se aproxima con 80 tipos de productividad y un máximo $z_{\max}$ en el percentil 95 de la distribución estacionaria, como en Moll. Se denota $P(z,z')$ la probabilidad de pasar del tipo $z$ al $z'$ y $g(z)$ la masa de empresarios de cada tipo, que no cambia en el tiempo.
+
+\subsection{Decisiones individuales y agregación}\label{sec:agregacion}
+
+Al comenzar el año, el empresario conoce su productividad y los precios. Dado su capital, contrata trabajo hasta que el producto marginal iguala al salario, lo que da
+\begin{equation}
+\ell=\left(\frac{1-\alpha}{w_t}\right)^{1/\alpha}zk,\qquad
+y-w_t\ell=\pi_t zk,\qquad
+\pi_t=\alpha\left(\frac{1-\alpha}{w_t}\right)^{(1-\alpha)/\alpha}
+\label{eq:trabajo}
+\end{equation}
+Una unidad de capital rinde así $\pi_t z$ y cuesta $r_t+\delta$. Ninguno de los dos valores depende de la escala, de modo que al empresario le conviene usar todo el capital que la restricción permite o no producir. La decisión cambia en el umbral $\hat z_t=(r_t+\delta)/\pi_t$. Por encima de él los empresarios operan con $k_t=\lambda a_t$, y por debajo prestan toda su riqueza. Con utilidad logarítmica, cada empresario ahorra la fracción $\beta$ de lo que tiene al final del año, sin importar qué espera de los precios ni de su productividad futura. Si $R_t(z)$ es el retorno bruto de la riqueza, resulta
+\begin{equation}
+R_t(z)=1+r_t+\lambda\max\{\pi_t z-r_t-\delta,\,0\},\qquad a_{t+1}=\beta R_t(z_t)a_t
+\label{eq:ahorro}
+\end{equation}
+
+El capital, la deuda y el ahorro de cada empresario son proporcionales a su riqueza, de modo que pasar riqueza de uno a otro de igual productividad no altera ningún agregado. En lugar de seguir la distribución individual, alcanza con $W_t(z)$, la riqueza total de los empresarios de tipo $z$, cuya suma es el capital de la economía, $K_t=\sum_z W_t(z)$. El mercado de capital se equilibra cuando el capital que usan los productores agota esa suma,
+\begin{equation}
+K_t(z)=\lambda u_t(z)W_t(z),\qquad \sum_z K_t(z)=K_t
+\label{eq:mercado}
+\end{equation}
+donde $u_t(z)$ es la parte de su capacidad máxima, $\lambda W_t(z)$, que usa cada tipo. Vale uno para los tipos más productivos que el marginal y cero para los menos productivos. El tipo marginal, cuya productividad es $\hat z_t$, es indiferente entre producir y prestar y usa solo la parte de su capacidad que falta para completar $K_t$. Su indiferencia determina la tasa, $r_t=\pi_t\hat z_t-\delta$, y el salario equilibra el mercado de trabajo.
+
+La productividad agregada se obtiene a partir de la individual. Si se mide la productividad de un empresario con su capital y su trabajo, la ecuación~\eqref{eq:tecno} da $A=z^{\alpha}$. En el agregado importa cuánto capital maneja cada tipo, y no cuántos empresarios hay de cada uno, por lo que se define la productividad media ponderada por capital, $\bar z_t$. Como el trabajo se reparte en proporción a $zk$, la producción total es
+\begin{equation}
+Y_t=Z_tK_t^{\alpha}L^{1-\alpha},\qquad Z_t=\bar z_t^{\,\alpha},\qquad \bar z_t=\frac{\sum_z zK_t(z)}{K_t}
+\label{eq:tfp}
+\end{equation}
+donde $Z_t$ es la TFP agregada. Sin restricciones financieras, todo el capital estaría en manos del tipo más productivo y la TFP sería $z_{\max}^{\alpha}$. Los niveles se informan en relación con esa asignación eficiente, es decir, como $(\bar z_t/z_{\max})^{\alpha}$. La distribución $g$ es constante y no hay progreso técnico, por lo que $Z_t$ solo cambia si el capital pasa de unos tipos a otros. En el modelo, toda variación de la TFP es un cambio en la asignación. La TFP observada incluye además la tecnología, el uso de la capacidad y los errores de medición, y no debe confundirse con $Z_t$.
+
+Al sumar el ahorro de los empresarios y tener en cuenta que algunos cambian de tipo, la riqueza evoluciona según
+\begin{equation}
+W_{t+1}(z')=\sum_z P(z,z')\,\beta R_t(z)W_t(z),\qquad K_{t+1}=\beta\left[(1-\delta)K_t+\alpha Y_t\right]
+\label{eq:ley}
+\end{equation}
+La segunda ecuación suma la primera sobre los tipos. En estado estacionario implica $K/Y=\alpha\beta/[1-\beta(1-\delta)]$, que no depende de cómo esté asignado el capital. Por eso, al comparar estados estacionarios determinísticos, el producto es proporcional a $Z^{1/(1-\alpha)}$. Una TFP menor reduce también el capital, y el producto cae más que ella.
+
+\subsection{Crisis recurrentes}\label{sec:crisis}
+
+La extensión respecto de Moll es un proceso de crisis que redistribuye riqueza. En un año en el que no hay un episodio en curso, comienza uno con probabilidad $q$. El episodio se sortea, con igual probabilidad, entre los $N$ que registra la historia, cada uno con una duración de $d_i$ años y un tamaño relativo $s_i$. Mientras dura no puede comenzar otro. En cada uno de sus años, la riqueza de cada tipo se transforma según
+\begin{equation}
+C_{f_i}(W)(z)=(1-f_i)\,W(z)+f_i\,g(z)K,\qquad (1-f_i)^{d_i}=1-\phi s_i
+\label{eq:crisis}
+\end{equation}
+donde $K$ es la suma de $W$. Cada empresario entrega la fracción $f_i$ de su riqueza a un fondo común, que se reparte en partes iguales entre todos. Pierden los que tenían más riqueza que el promedio y ganan los que tenían menos, sin que su productividad intervenga en el reparto. Como las masas $g(z)$ suman uno, el capital agregado no cambia en el momento del golpe. La crisis modifica quién lo tiene, y $K$ solo cae después, cuando la menor TFP reduce el ahorro.
+
+La segunda condición de~\eqref{eq:crisis} vincula el tamaño de un episodio con su intensidad anual. El producto $\phi s_i$ es la intensidad acumulada, que se distribuye entre los $d_i$ años con una tasa $f_i$ constante, y $\phi$ es la escala común a todos los episodios. No es la proporción de la riqueza que cambia de manos, porque una parte de lo que entrega cada tipo vuelve a él cuando se reparte el fondo. La transferencia neta entre tipos es $\tfrac12\sum_z f_i|g(z)K-W(z)|/K$, que depende de cuánto se aleje la distribución de la riqueza de la distribución de los empresarios.
+
+El golpe ocurre al final del año, después de la producción, del ahorro y del cambio de productividad. Si $F$ es la función que resume esos tres pasos en la ecuación~\eqref{eq:ley}, la riqueza posterior al ahorro es $\widetilde W_{t+1}=F(W_t)$, y la que queda después de la redistribución, con la que empieza el año siguiente, es
+\begin{equation}
+W_{t+1}=C_{f_t}\big(\widetilde W_{t+1}\big)=C_{f_t}\big(F(W_t)\big)
+\label{eq:leycompleta}
+\end{equation}
+donde $f_t$ es la intensidad anual del episodio en curso y vale cero si no hay golpe. La producción del año $t$ no se altera, y la redistribución determina desde el siguiente quién produce y en qué escala. La regla de ahorro de~\eqref{eq:ahorro} se mantiene en la economía con crisis, lo que supone que los empresarios no anticipan estas transferencias. Quien esperara recibir una suma fija del fondo podría preferir ahorrar otra fracción de su riqueza.
+
+\subsection{Mecanismo}\label{sec:mecanismo}
+
+Dos empresarios con la misma riqueza y distinta productividad ahorran la misma fracción de ingresos que son diferentes. El más productivo empieza el año siguiente con más capital propio y, por~\eqref{eq:colateral}, puede operar en una escala mayor. Si sigue siendo productivo, la ventaja se acumula año tras año, y el capital termina en sus manos aunque el crédito no haya aumentado. En sentido contrario actúa el cambio de tipo, porque un empresario que deja de ser productivo conserva la riqueza que acumuló cuando lo era. En el estado estacionario las dos fuerzas se compensan, y la riqueza se concentra más en los productivos cuanto más dura la productividad.
+
+Una crisis acerca la distribución de la riqueza a la de la población de empresarios. El empresario productivo conserva su productividad, pero pierde una parte del capital propio con el que la aprovechaba, y su escala se reduce en $\lambda$ unidades por cada unidad de riqueza perdida. El capital que deja de usar pasa a empresarios menos productivos, algunos de los cuales antes preferían prestar. Revertir ese desplazamiento lleva años de ahorro y, si las crisis son frecuentes, la siguiente llega antes de que se complete. El daño de cada crisis depende así de cuánto se había avanzado desde la anterior.
+
+El mecanismo desaparece si la productividad no persiste. Cuando se sortea de nuevo cada año, la riqueza acumulada no informa nada sobre la productividad futura, y la riqueza de cada tipo es proporcional a su masa, $W_t=gK_t$, haya o no crisis. El operador~\eqref{eq:crisis} deja ese vector como estaba. Las crisis solo tienen un costo si el autofinanciamiento estaba corrigiendo la asignación.
+
+\section{Calibración y solución numérica}\label{sec:calibracion}
+
+\subsection{Parámetros estructurales}\label{sec:param}
+
+La Tabla~\ref{tab:param} presenta los parámetros. La participación del capital $\alpha$ y la relación capital--producto se miden para el sector empresarial, sin la rama inmobiliaria ni el capital en viviendas. Con $\alpha$ y $\delta$ dados, la expresión de $K/Y$ de la Sección~\ref{sec:agregacion} tiene un único $\beta$ que reproduce el dato, 1,809, que es el capital empresarial sobre el valor agregado de ese sector. El $\beta$ resultante es bajo porque en el modelo solo la impaciencia puede explicar que se acumule poco capital cuando el retorno es alto. En cuanto a $\lambda$, los productores financian con riqueza propia la parte $1/\lambda$ del capital, de donde $\lambda=1/(1-D/K)$, con $D$ el crédito a las empresas. El crédito se mide en relación con el PIB de toda la economía, y por eso el capital empresarial se divide aquí por el valor agregado total, lo que da 1,598. Entonces $D/K=0{,}201/1{,}598=0{,}126$ y $\lambda=1/(1-0{,}126)=1{,}144$. El valor queda algo subestimado, porque el PIB está a precios de mercado y el valor agregado, que es menor, a precios básicos.
+
+\begin{table}[t]
+\centering
+\caption{Parámetros del modelo}\label{tab:param}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parámetro & Valor & Momento y fuente \\
+\midrule
+$\alpha$ & 0,456 & Participación del capital, sin rama inmobiliaria; INDEC, 2016--2025 \\
+$\delta$ & 0,0364 & Tasa media de depreciación; PWT 11.0, 2004--2023 \\
+$\beta$ & 0,822590 & Capital empresarial sobre su valor agregado, 1,809; INDEC, 2016--2025 \\
+$\lambda$ & 1,144 & Crédito a empresas, 20,1\% del PIB; capital sobre valor agregado total, 1,598 \\
+$\rho$ & 0,90 & Promedio de Brasil, Chile, Ecuador y Perú (0,8975); ACDL (2012, Tabla 8) \\
+$\sigma$ & 0,877193 & Desvío de las innovaciones, $0{,}40/\alpha$; ACDL (2012, Tabla 8) \\
+$q$ & 0,25 & Aproximación a la frecuencia de inicios, 1975--2022 \\
+$\phi$ & 0,419499 & Caída media de 5,73\% en episodios tipo 2001--03; Sandleris y Wright (2014) \\
+\bottomrule
+\end{tabular}
+\nota{Notas: el dato de $\lambda$ es de BIS e INDEC, 2016--2025. La participación del capital es el excedente de explotación sobre excedente más remuneración al trabajo. La cifra de Sandleris y Wright es de la Tabla 3 de la versión NBER. El máximo $z_{\max}$ reduce la persistencia efectiva a 0,878. Solo $\beta$ y $\phi$ se obtienen con el modelo.}
+\end{table}
+
+La persistencia y la dispersión de la productividad se toman de Asker, Collard-Wexler y De Loecker (2012, en adelante ACDL), como el promedio de cuatro países sudamericanos. Sus estimaciones se refieren a la productividad medida de la firma, que en el modelo es $A=z^{\alpha}$. El desvío de 0,40 que obtienen equivale entonces a $\sigma=0{,}40/\alpha$, mientras que la persistencia no cambia. Con los datos argentinos disponibles no se pudo estimar $\rho$.
+
+\subsection{Proceso de crisis}\label{sec:proceso}
+
+Las fechas y las duraciones siguen los criterios de Laeven y Valencia (2020), que se extendieron a los años posteriores a 2017. No hay una medida directa de cuánta riqueza redistribuyó cada episodio. Se supone que su tamaño $s_i$ es proporcional a la pérdida de producto, que se mide con una adaptación logarítmica del método de los mismos autores y se expresa en relación con la de 2001--03 (Tabla~\ref{tab:episodios}). La pérdida suma, durante los cuatro años que empiezan con la crisis, la brecha logarítmica entre el PIB y la tendencia de los veinte años previos.
+
+La probabilidad $q$ aproxima la frecuencia histórica. Hubo nueve inicios en 48 años y, descontados los doce de continuación (incluido el que finaliza en 2023), en los que no puede comenzar otro episodio, resulta $q=9/36=0{,}25$. El proceso implica en promedio un inicio cada 5,33 años y golpes en el 43,75\% de los años.
+
+\begin{table}[t]
+\centering
+\caption{Episodios de crisis, 1975--2022}\label{tab:episodios}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & 1975 & 1980--82 & 1987--88 & 1989--91 & 1995 & 2001--03 & 2013--15 & 2018--20 & 2022--23 \\
+\midrule
+Duración $d_i$ & 1 & 3 & 2 & 3 & 1 & 3 & 3 & 3 & 2 \\
+Pérdida & 28,8 & 47,7 & 24,9 & 16,0 & 2,9* & 71,1 & 31,7 & 67,0 & 3,4 \\
+Tamaño $s_i$ & 0,405 & 0,671 & 0,350 & 0,225 & 0,103 & 1 & 0,446 & 0,942 & 0,047 \\
+$f_i$, en \% & 16,99 & 10,43 & 7,63 & 3,25 & 4,32 & 16,58 & 6,67 & 15,43 & 1,00 \\
+\bottomrule
+\end{tabular}
+\nota{Notas: la pérdida es la brecha logarítmica del PIB ($\times100$) acumulada en cuatro años (PWT 11.0 e INDEC). *En 1995 el PIB no cayó por debajo de la tendencia y se usa la pérdida respecto del año anterior, relativa a 28,1 para 2001 medida del mismo modo. $f_i$ es la intensidad anual que resulta de~\eqref{eq:crisis} con $\phi=0{,}419499$. La pérdida de 2018--20 incluye la pandemia.}
+\end{table}
+
+La escala $\phi$ se calibra con el episodio de 2001--03. En la economía simulada se elige el valor con el que la TFP cae en promedio 5,73\% entre el año en que comienza un episodio de ese tipo, cuya producción todavía no está afectada, y dos años después. La cifra es la que Sandleris y Wright (2014) atribuyen a la mala asignación entre 1997 y 2002 en las plantas manufactureras de más de diez trabajadores que sobreviven en el período estudiado. Usarla para todo el sector empresarial es una extrapolación. El modelo tampoco distingue la parte que corresponde al trabajo, cuya asignación los autores destacan, ni la que se acumuló en la recesión previa a 2001. Como $\phi$ se elige para reproducir esa caída, el ajuste no constituye evidencia a favor del mecanismo.
+
+\subsection{Caracterización estacionaria}\label{sec:estacionaria}
+
+Sin crisis, la distribución de la riqueza sigue $W_{t+1}=F(W_t)$, y el estado estacionario es un vector que cumple $W^{ss}=F(W^{ss})$. Se lo calcula iterando $F$ hasta que el cambio relativo entre dos años es menor que $10^{-10}$. Para examinar si depende del punto de partida se usaron cinco condiciones iniciales. En tres de ellas la riqueza se reparte como la población, con un capital de 0,2, 1 y 10, y en las otras dos pertenece por completo al tipo menos productivo o al más productivo. Todas convergen en 135 a 147 iteraciones.
+
+En la economía con crisis no existe un vector de riqueza
+constante que satisfaga simultáneamente las leyes de movimiento
+con y sin redistribución. Para que un golpe no alterara $W$,
+la riqueza tendría que estar distribuida en proporción a la
+población, es decir, $W=gK$. Sin embargo, cuando la productividad
+es persistente, los empresarios más productivos acumulan riqueza
+más rápidamente, por lo que esa distribución tampoco constituye
+un estado estacionario de la economía sin crisis.
+
+El análogo del estado estacionario es entonces una distribución
+invariante de probabilidad, $\mu^*$. Aunque la riqueza y la TFP
+de cada economía fluctúen con las crisis, una vez alcanzada esta
+distribución, la probabilidad de observar cada estado de la
+economía no cambia con el tiempo.
+
+Para aproximar numéricamente esta distribución, primero se busca
+determinar cuántos años deben transcurrir para que la condición
+inicial deje de influir sobre los resultados. Con ese objetivo,
+se realiza un test de acoplamiento. Se simulan seis economías
+durante 600 años, una que parte del estado estacionario sin
+crisis y otras cinco que parten de las distribuciones de riqueza
+descriptas anteriormente. Todas atraviesan exactamente la misma
+secuencia de crisis, de modo que las diferencias entre ellas
+se deben exclusivamente a sus condiciones iniciales.
+
+El ejercicio se repite con 200 secuencias de crisis distintas,
+lo que da lugar a 1.200 trayectorias y 1.000 comparaciones con
+las respectivas economías de referencia. En todas ellas, la
+distancia relativa entre los vectores de riqueza cae por debajo
+de $10^{-8}$ antes del año 150 y permanece por debajo de ese valor
+hasta el final de la simulación. Por este motivo, se descartan
+los primeros 150 años de cada economía simulada. Como comprobación
+adicional, se verifica que duplicar ese período no modifica
+la pérdida de TFP en los decimales reportados.
+
+La convergencia observada tiene cierto respaldo teórico.
+Si $\omega=W/K$ representa las participaciones de cada tipo
+en la riqueza agregada, dos economías $A$ y $B$ que atraviesan
+un mismo golpe redistributivo satisfacen
+\begin{equation}
+C_f(\omega^{A})-C_f(\omega^{B})
+=(1-f)(\omega^{A}-\omega^{B}).
+\label{eq:contraccion}
+\end{equation}
+Por lo tanto, cada golpe acerca las distribuciones de riqueza
+de ambas economías. Diaconis y Freedman (1999) establecen
+condiciones bajo las cuales un sistema de funciones aleatorias
+contractivas admite una única distribución invariante.
+Si bien no se ha demostrado que la ley de movimiento completa
+del modelo satisfaga esas condiciones, los resultados del test
+de acoplamiento son consistentes con esa propiedad.
+
+Una vez determinado el período inicial que debe descartarse,
+se simulan 2.000 economías con historias de crisis independientes.
+De cada una se descartan los primeros 150 años y se conservan
+los 48 siguientes para calcular los momentos de largo plazo.
+La cantidad de economías se eligió de modo que el error estándar
+de simulación de la pérdida de TFP fuera menor que 0,025 puntos
+porcentuales.
+
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Resultado principal}\label{sec:principal}
+
+El costo de largo plazo de las crisis se mide como $\Delta_Z=1-\mathbb{E}_{\mu^{*}}[Z_t]/Z^{ss}$, donde $\mathbb{E}_{\mu^{*}}[Z_t]$ es la TFP media de la economía con crisis y $Z^{ss}$ la del estado estacionario sin ellas. La pérdida de TFP es de 2,99\%. La del producto, calculada del mismo modo, es de 5,42\%, porque la economía con crisis tiene además menos capital. El contrafáctico es la misma economía, con el mismo crédito escaso, en la que nunca ocurre una crisis, de modo que las cifras miden lo que las crisis agregan a la pérdida que ya causa la restricción financiera.
+
+En el estado estacionario sin crisis, la TFP es 55,5\% de la eficiente. Si la misma riqueza se repartiera sin relación con la productividad, sería 37,1\%. La diferencia entre ambas cifras es lo que aporta el autofinanciamiento. Con crisis recurrentes la TFP promedia 53,8\% de la eficiente, i.e., las crisis deshacen cerca de una décima parte de ese aporte.
+
+El error estándar de simulación de la pérdida de TFP es de 0,019 puntos porcentuales y solo refleja que se usó una cantidad finita de economías. No incluye la incertidumbre sobre los parámetros ni sobre los supuestos, que es mucho mayor. El costo varía también entre historias de crisis. En ventanas de 48 años, los percentiles 5 y 95 de la pérdida de TFP son 1,56\% y 4,41\%, que describen esa dispersión. Finalmente, al repetir la simulación con una semilla
+independiente de la utilizada para calibrar $\phi$, se obtiene
+una pérdida de TFP de 2,98\%, prácticamente idéntica a la original.
+
+\subsection{Mecanismo y dinámica}\label{sec:dinamica}
+
+Un episodio como el de 2001--03, aplicado a la economía
+en su estado estacionario sin crisis, permite ver cómo
+se produce la pérdida. Para seguir la evolución de la
+riqueza de los empresarios más productivos, se consideran
+dos grupos fijos. El primero reúne los veinte tipos que operan a plena capacidad en el estado estacionario, con 56,9\% de los empresarios y 87,1\% de la riqueza. El segundo contiene solo los tipos más productivos, con 7,9\% de los empresarios y 25,7\% de la riqueza.
+
+Después de los tres golpes, la participación del primer grupo cae a 76,9\% y la del segundo a 20,0\%. La TFP acompaña ese desplazamiento y queda 9,1\% por debajo de su nivel inicial. Después se recupera a medida que los productivos vuelven a ahorrar. Contando desde el año en que se refleja el último golpe, a los dos años todavía está 4,5 puntos logarítmicos por debajo del punto de partida, y recién a los nueve la diferencia es menor que 0,1. Con una crisis cada cinco años, esa recuperación rara vez se completa.
+
+Los tres golpes transfieren entre tipos 5,9\%, 5,2\% y 4,7\% de la riqueza, y cada uno mueve menos que el anterior porque encuentra una distribución más parecida a la de la población. La caída de la TFP en los dos primeros años es de 7,3\%,
+superior al 5,73\% utilizado como objetivo de calibración.
+La diferencia se debe a la condición inicial. Mientras que
+en este ejercicio la economía parte del estado estacionario
+sin crisis, en las simulaciones
+los empresarios todavía pueden estar recuperándose de crisis
+anteriores. En el primer caso la riqueza está
+más concentrada en los empresarios productivos al momento del
+golpe, por lo que la redistribución deteriora en mayor medida
+la asignación del capital.
+
+\subsection{Trayectoria histórica}\label{sec:trayectoria}
+
+La Figura~\ref{fig:tray} aplica los nueve episodios en los años en que ocurrieron. La línea continua es la TFP del modelo en relación con su nivel sin crisis, y la discontinua, el desvío de la TFP argentina respecto de su tendencia. La segunda serie no se usó en la calibración, aunque los tamaños $s_i$ provienen del PIB, que se mueve con ella. La correlación entre ambas es 0,570 en niveles, y la de sus variaciones anuales, tomadas en los datos sin quitar la tendencia, 0,370.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{trayectoria_paper.pdf}
+\caption{TFP del modelo con las crisis en sus fechas históricas y TFP observada, 1970--2023}\label{fig:tray}
+\nota{Notas: el modelo muestra $100\log(Z_t/Z^{ss})$, promedio de 2.000 economías con historias previas distintas. Cada golpe se aplica al final del año anterior, de modo que un año de crisis (en gris) ya refleja su efecto. Los datos son $100\log$ de la TFP a precios nacionales constantes (PWT 11.0) menos su tendencia de Hodrick-Prescott, con parámetro 100.}
+\end{figure}
+
+El modelo reproduce mejor el episodio de 2001--03, con el que se calibró $\phi$. En 1989--90, en cambio, la TFP observada se desvía más de 11 puntos y la simulada alrededor de 3. La hiperinflación tuvo una pérdida de producto moderada, y por eso se le asigna una redistribución pequeña. En 2018--20 la caída simulada supera a la observada, en parte porque el tamaño del episodio incluye la pandemia. Entre 1997 y 2002 la simulada cae 6,7\%, más que el 5,73\% de Sandleris y Wright, y toda la caída ocurre desde 2001, porque en el modelo no hay golpes en los años previos.
+
+La comparación es descriptiva. La TFP observada reúne otros factores además de la asignación, y que ambas caigan en las mismas crisis no permite atribuirle la caída al mecanismo.
+
+\subsection{Sensibilidad y robustez}\label{sec:robustez}
+
+La Tabla~\ref{tab:resultados} cambia el proceso de productividad, que es la parte de la calibración que no se apoya en datos argentinos. Cada especificación se evalúa de dos maneras. Con $\phi$ fijo se observa el efecto directo del cambio de parámetro, aunque el episodio de 2001--03 deja de producir la caída de 5,73\%. Con $\phi$ recalibrado, todas las especificaciones reproducen esa caída y difieren en lo que implican para el largo plazo. La segunda comparación es la que permite juzgar la robustez, porque conserva la información usada en la calibración.
+
+\begin{table}[t]
+\centering
+\caption{Pérdida de largo plazo por las crisis recurrentes, en porcentaje}
+\label{tab:resultados}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\phi$ fijo en 0,4195}
+ & & \multicolumn{3}{c}{$\phi$ recalibrado} \\
+\cmidrule{2-3}\cmidrule{5-7}
+Especificación & TFP & Producto & & $\phi$ & TFP & Producto \\
+\midrule
+Principal ($\rho=0{,}90$; $\sigma=0{,}877$)
+& 2,99 & 5,42 & & 0,4195 & 2,99 & 5,42 \\
+\addlinespace
+Persistencia $\rho=0{,}75$
+& 1,49 & 2,71 & & 0,6155 & 2,27 & 4,11 \\
+Persistencia $\rho=0{,}85$
+& 2,31 & 4,20 & & 0,4794 & 2,66 & 4,84 \\
+Persistencia $\rho=0{,}97$
+& 4,50 & 8,10 & & 0,3434 & 3,63 & 6,57 \\
+\addlinespace
+Proceso de BKS ($\rho=0{,}90$)
+& 5,61 & 10,04 & & 0,6288 & 8,66 & 15,28 \\
+\bottomrule
+\end{tabular}
+\nota{Notas: pérdidas respecto de la misma economía sin crisis.
+Con $\phi$ recalibrado, la TFP cae en promedio 5,73\% en los
+episodios del tipo 2001--03. En las filas de persistencia,
+$\sigma$ se ajusta para mantener la varianza de largo plazo
+de $\log z$. Los errores estándar de simulación de la pérdida
+de TFP recalibrada van de 0,015 a 0,025 puntos porcentuales.}
+\end{table}
+
+Con $\phi$ fijo, la pérdida se triplica cuando la persistencia pasa de 0,75 a 0,97, el rango que Moll (2014) considera relevante. Cuanto más dura la productividad, más tiempo habría servido la riqueza que la crisis redistribuye. Al recalibrar $\phi$, el rango se reduce a 2,27--3,63\%, porque una persistencia baja requiere golpes más intensos para reproducir la misma caída en 2001--03. 
+
+El resultado cambia mucho más con el proceso de BKS, en el que cada empresario conserva su productividad con probabilidad 0,90 y en caso contrario la sortea de nuevo de una distribución de Pareto. La pérdida recalibrada llega a 8,66\%. La diferencia no puede atribuirse solo a la persistencia, ya que los dos procesos difieren también en la distribución de la productividad, en su dispersión y en la duración de las rachas.
+
+\section{Conclusiones y pasos a seguir}\label{sec:conclusiones}
+
+El autofinanciamiento puede reemplazar en parte al crédito, pero necesita que los empresarios productivos conserven lo que acumulan. En el modelo calibrado para la Argentina, las crisis que redistribuyen riqueza sin relación con la productividad impiden que ese proceso se complete y reducen la TFP de largo plazo 2,99\% y el producto 5,42\%. Con otros parámetros del mismo proceso de productividad, la pérdida de TFP recalibrada va de 2,3\% a 3,6\%, y casi se triplica con el de BKS. La magnitud del costo depende de la dinámica de la productividad de las firmas. Su existencia depende de que las crisis alejen la riqueza de los empresarios productivos, que es el supuesto con menos respaldo empírico.
+
+El primer paso a seguir es profundizar la evidencia empírica
+sobre el canal redistributivo. Si bien los trabajos discutidos
+en la Sección~\ref{sec:introduccion} cuantifican distintas
+transferencias patrimoniales durante la crisis argentina,
+ninguno de ellos permite determinar cómo estas afectaron la
+relación entre riqueza y productividad empresarial. Un punto
+de partida sería extender el análisis de Brei y Charpe (2012),
+quienes estiman las transferencias entre empresas y acreedores
+a partir de balances individuales, incorporando una medida
+de productividad de las firmas. Esto permitiría evaluar si
+los efectos patrimoniales de la crisis deterioraron la
+asignación de la riqueza y obtener un momento empírico con el
+cual calibrar $\phi$. De esta manera, la caída de la eficiencia
+asignativa estimada por Sandleris y Wright (2014) podría
+utilizarse para contrastar las predicciones del modelo, en
+lugar de constituir un objetivo de calibración.
+
+El segundo paso es reemplazar el fondo común por un mecanismo que determine quién gana y quién pierde. Una devaluación o una inflación inesperada cambian el valor real de las deudas y, con él, la riqueza que determina cuánto capital puede usar después cada empresario. Si $b_i=k_i-a_i$ es la deuda de un empresario, negativa cuando presta, una revaluación real $\theta$ lleva su riqueza de $a_i$ a $a_i-\theta b_i$. La posición $b_i$ tiene que ser la contratada antes del shock, y hay que acotar $\theta$ para que ningún deudor quede con riqueza negativa o bien modelar la insolvencia. Cuando toda la deuda es entre empresarios, la operación conserva el capital y mantiene la agregación por tipos. El parámetro $\theta$ podría medirse para cada episodio con la composición por moneda de la deuda, la variación del tipo de cambio real y la inflación no anticipada. Su signo puede variar entre episodios. Sería positivo en una devaluación con deudas en dólares y negativo cuando la inflación licúa deudas en pesos, caso en el que el modelo podría incluso predecir que la crisis mejora la asignación. En 2002 la pesificación favoreció a los deudores que la devaluación había perjudicado, y el efecto neto es incierto. Si el acreedor es externo, además, la transferencia reduce la riqueza de los empresarios en lugar de redistribuirla, lo que exige abrir la economía. En el modelo la deuda equivale a 12,6\% del capital, menos que la suma de las transferencias de los tres golpes de 2001--03, pero la comparación es ilustrativa y no alcanza para concluir que este mecanismo sea insuficiente.
+
+El tercero es estimar la persistencia de la productividad con datos argentinos. El Observatorio de Empleo y Dinámica Empresarial (OEDE) publica aperturas y cierres de empresas desde 1996, a partir de los registros del Sistema Integrado Previsional Argentino (SIPA). Parecería natural elegir $\rho$ para reproducir la tasa de cierre, pero en el modelo la proporción de productores que deja de producir cada año se mantiene entre 12\% y 13\% para los valores de $\rho$ de la Tabla~\ref{tab:resultados}. Una mayor persistencia hace menos probable que un empresario pierda su productividad, pero también concentra la riqueza y eleva el umbral, lo que deja a más productores cerca del margen. Deberían ser más informativos la supervivencia a distintos horizontes, la salida según el tamaño o la edad y las transiciones entre tramos de empleo. Con el panel de empresas, que no es público, $\rho$ y $\sigma$ podrían estimarse en conjunto por el método simulado de momentos. La dificultad es que, en el modelo, un empresario que deja
+de producir pasa a prestar su riqueza y puede volver a
+producir, mientras que en los registros administrativos
+un cierre puede responder a otras causas.
+
+De los tres pasos, el primero es el que puede cambiar
+la respuesta y no solo su magnitud. Si las crisis argentinas
+no alejaron la riqueza de los empresarios productivos,
+el costo calculado aquí no sería atribuible a ellas.
+
+\label{finCuerpo}
+\clearpage
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+
+{\small
+\setlength{\parindent}{-1.2em}\setlength{\leftskip}{1.2em}\setlength{\parskip}{3pt}
+
+Asker, J., A. Collard-Wexler y J. De Loecker (2012). ``Productivity Volatility and the Misallocation of Resources in Developing Economies''. Documento de trabajo. Publicado, sin la tabla por país, como ``Dynamic Inputs and Resource (Mis)Allocation'', \textit{Journal of Political Economy} 122(5), 2014.
+
+Brei, M. y M. Charpe (2012). ``Currency Depreciations, Financial Transfers, and Firm Heterogeneity''. \textit{Emerging Markets Review} 13(1), 26--41.
+
+Buera, F., J. Kaboski y Y. Shin (2011). ``Finance and Development: A Tale of Two Sectors''. \textit{American Economic Review} 101(5), 1964--2002.
+
+Diaconis, P. y D. Freedman (1999). ``Iterated Random Functions''. \textit{SIAM Review} 41(1), 45--76.
+
+Halac, M. y S. Schmukler (2004). ``Distributional Effects of Crises: The Financial Channel''. \textit{Economía} 5(1), 1--67.
+
+Kyska, H. y F. Marengo (2006). ``Efectos de la devaluación sobre los patrimonios sectoriales de la economía argentina''. Documento de Trabajo 5, Departamento de Economía, Pontificia Universidad Católica Argentina.
+
+Laeven, L. y F. Valencia (2020). ``Systemic Banking Crises Database II''. \textit{IMF Economic Review} 68(2), 307--361.
+
+Moll, B. (2014). ``Productivity Losses from Financial Frictions: Can Self-Financing Undo Capital Misallocation?''. \textit{American Economic Review} 104(10), 3186--3221, y apéndice online.
+
+Observatorio de Empleo y Dinámica Empresarial (2026). ``Flujos de empleo y demografía de empresas, primer trimestre de 2026''. Ministerio de Capital Humano.
+
+Sandleris, G. y M. Wright (2014). ``The Costs of Financial Crises: Resource Misallocation, Productivity and Welfare in the 2001 Argentine Crisis''. \textit{Scandinavian Journal of Economics} 116(1), 87--127. Las tablas citadas corresponden a la versión NBER WP 17552 (2011).
+
+\medskip
+Datos: Banco de Pagos Internacionales (BIS), crédito al sector no financiero, serie obtenida de FRED; Banco Central de la República Argentina (BCRA), préstamos al sector privado; INDEC, Cuenta de Generación del Ingreso, stock de capital por tipo de activo (Documento de Trabajo 52) y oferta y demanda globales; Penn World Table 11.0 (PWT); World Bank Enterprise Surveys, Argentina 2006, 2010 y 2017.
+\par}
+
+\bigskip
+
+\section*{Anexo. Paquete de replicación y Apéndice técnico}
+\addcontentsline{toc}{section}{Anexo. Paquete de replicación y Apéndice técnico}
+
+El código, los datos que pueden distribuirse y el Apéndice técnico están disponibles en el siguiente repositorio de GitHub.
+
+\begin{center}
+\url{https://github.com/fradkinomics/macro-desarrollo}
+\end{center}
+
+El Apéndice técnico es el registro extendido del trabajo. Contiene las derivaciones completas, la construcción de cada dato, los resultados de todas las corridas y la discusión de las cuestiones que aquí se tratan de manera resumida.
+
+\end{document}

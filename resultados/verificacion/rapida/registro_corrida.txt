@@ -1,0 +1,15 @@
+Modalidad: rapida
+Programa: 9.10.0.1602886 (R2021a)
+Fecha: 2026-12-22 23:29
+
+main_v3                          9.4 s
+trayectoria_v3                  16.5 s
+robustez_sigma_v3                5.2 s
+bks_v3                           3.5 s
+juntar_rho_v3                    1.6 s
+esquinas_v3                      3.6 s
+calculos_complementarios         0.1 s
+tablas_paper                     0.1 s
+Total                           40.0 s
+
+Coincide con los originales: 1

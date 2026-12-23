@@ -1,0 +1,190 @@
+##### main_v3
+[> In path (line 109)
+[> In path (line 109)
+PARAMETROS: alpha 0.456, delta 0.0364, beta 0.822590, lambda 1.144; rho 0.90, sigma 0.87719298 (= 0,40/alpha); grilla 80 tipos, 6 sd abajo, barrera 1.645 sd
+   Episodios: s = [0.405   0.671    0.35   0.225   0.103       1   0.446   0.942 0.04732]; d = [1  3  2  3  1  3  3  3  2]; q = 0.2500; blanco 5.73% (S-W 1997-2002, t a t+2)
+
+(1) ESTADO ESTACIONARIO SIN CRISIS (tolerancia 1e-10)
+   uniforme, K = 1                    interior,   139 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   uniforme, K = 0,2                  interior,   140 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   uniforme, K = 10                   interior,   135 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   todo en el tipo menos productivo   interior,   147 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   todo en el tipo mas productivo     interior,   136 iteraciones; K = 16.131259; TFP = 0.5545508; r = -1.7714%
+   Maxima diferencia entre los cinco W*: 2.3e-11
+   Momentos: K 16.1313; Y 8.9172; K/Y 1.8090 (blanco de beta 1,809); TFP 0.5546; r -1.771%; pi 0.0335
+   Producen: 57.53% de la poblacion (tipo marginal = 21-esimo desde arriba, usa 16.9% de su capacidad), con 87.41% de la riqueza
+   10% mas talentoso (masa exacta 0.0790): 25.68% de la riqueza
+
+(2) PROCESO DE z EN LA GRILLA (bajo su distribucion estacionaria g)
+   Persistencia efectiva de log z (= de log A): 0.8778 (teorica 0.90)
+   Desvio estacionario de log z: 1.7991 (sin truncar 2.0124)
+   Desvio de las innovaciones de log A = alpha*log z: residuo de la proyeccion lineal 0.3929; E[Var(log A'|z)]^(1/2) 0.3920; teorico alpha*sigma = 0.4000 (ACDL: 0,40)
+
+(3) RESULTADO PRINCIPAL (phi, quema y M de robustez_sigma_v2.m, verificados abajo)
+   Acoplamiento (phi 0.7113, 1000 pares): primer cruce max 146; vuelve a subir en 0 pares
+      ultimo anio con distancia >= tol 1e-08: max 146
+   Acoplamiento (phi 0.4195, 1000 pares): primer cruce max 142; vuelve a subir en 0 pares
+      ultimo anio con distancia >= tol 1e-08: max 142
+   Verificacion contra la calibracion guardada: perdida TFP 2.987500% vs 2.987500%; caida 5.730000% vs 5.730000%
+   phi = 0.419499; quema 150; 2000 economias de 48 anios
+   Caida 2001-03 (t a t+2): 5.7300% (blanco 5.73%; 1975 episodios); en diferencia logaritmica: 5.9007
+   Perdida de TFP:      2.988%  (e.e. 0.019 pp; la regla e.e. < 0.025 pp se aplica a este resultado, con phi recalibrado)
+   Perdida de producto: 5.415%  (e.e. 0.033 pp)
+   Tasa real: sin crisis -1.771%, media con crisis -2.103%
+   Frecuencias: inicios por anio 0.1883 (teorica q*(1-ocupacion) = 9/48 = 0.1875); anios con golpe 0.4390 (teorica 21/48 = 0.4375)
+   Perdida de TFP entre historias de 48 anios: p5 1.56%, mediana 2.98%, p95 4.41%
+   Distribucion con crisis (media en la ventana; p5-p95 entre economia-anio): riqueza de los tipos que producen a pleno en el EE 83.22% [77.25, 87.05] (EE 87.07%);
+      riqueza del 10% mas talentoso 23.80% [20.37, 25.78] (EE 25.68%)
+   Chequeo de quema (desde "todo en el tipo menos productivo", otra semilla): quema 150 -> 3.0168%; quema 300 -> 3.0168%
+   Semilla independiente: caida 5.734%; perdida TFP 2.982% (e.e. 0.020); producto 5.408%
+
+(4) CICLO HISTORICO (1975-2023 repetido; punto fijo del mapa de un ciclo)
+   phi principal 0.4195: 4 vueltas; perdida TFP 2.983%; producto 5.416%; caida 2001-03 7.19%
+   phi recalibrado dentro del ciclo 0.3460: 4 vueltas; perdida TFP 2.430%; producto 4.422%; caida 2001-03 5.73%
+
+(5) EJERCICIO ILUSTRATIVO: crisis 2001-03 (phi 0.4195, f anual 0.1658) desde el estado estacionario sin crisis
+   anio | TFP: dif. log x100 | variacion % | riqueza de los productores del EE % | riqueza 10% mas talentoso % | r % | distancia a W* (1/2 sum|w-w*|, %) | redistribucion directa del golpe al final del anio %
+   2000 |   0.000 |   0.000 |  87.07 |  25.68 |  -1.771 |   0.00 |  5.91
+   2001 |  -4.591 |  -4.487 |  82.06 |  22.73 |  -2.303 |   5.91 |  5.19
+   2002 |  -7.581 |  -7.301 |  78.90 |  21.01 |  -2.494 |   9.55 |  4.74
+   2003 |  -9.494 |  -9.057 |  76.90 |  19.98 |  -2.667 |  11.81 |  0.00
+   2004 |  -6.573 |  -6.362 |  79.38 |  21.66 |  -2.488 |   8.73 |  0.00
+   2005 |  -4.499 |  -4.399 |  81.37 |  22.89 |  -2.268 |   6.34 |  0.00
+   2006 |  -3.036 |  -2.990 |  82.92 |  23.79 |  -2.289 |   4.53 |  0.00
+   2007 |  -2.003 |  -1.983 |  84.11 |  24.44 |  -2.019 |   3.17 |  0.00
+   2008 |  -1.286 |  -1.278 |  84.99 |  24.89 |  -2.034 |   2.19 |  0.00
+   2009 |  -0.785 |  -0.782 |  85.64 |  25.21 |  -1.704 |   1.47 |  0.00
+   2010 |  -0.454 |  -0.453 |  86.10 |  25.43 |  -1.715 |   0.98 |  0.00
+   2011 |  -0.226 |  -0.226 |  86.43 |  25.57 |  -1.725 |   0.64 |  0.00
+   2012 |  -0.073 |  -0.073 |  86.67 |  25.67 |  -1.733 |   0.41 |  0.00
+   2013 |   0.027 |   0.027 |  86.84 |  25.73 |  -1.739 |   0.29 |  0.00
+   2014 |   0.090 |   0.090 |  86.96 |  25.76 |  -1.744 |   0.23 |  0.00
+   2015 |   0.127 |   0.127 |  87.04 |  25.78 |  -1.749 |   0.21 |  0.00
+   Caida 2000-2002 (mismo t a t+2 que el blanco): 7.3012%; redistribucion directa acumulada en los tres golpes: 15.84% de la riqueza
+   (redistribucion directa total si phi = 1 en un solo golpe: 35.66% = distancia entre W* y g*K)
+
+Tiempo total: 11 segundos
+##### trayectoria_v3
+[> In path (line 109)
+[> In path (line 109)
+phi = 0.419499; quema 150; 2000 historias previas
+Anio  media  p5  p95   (100*log(TFP/TFP_ss))
+1970    -3.06    -8.92     0.13
+1971    -2.00    -6.04     0.15
+1972    -1.27    -4.03     0.18
+1973    -0.76    -2.60     0.20
+1974    -0.42    -1.61     0.22
+1975    -4.89    -5.61    -4.49
+1976    -3.31    -3.73    -3.04
+1977    -2.20    -2.44    -2.00
+1978    -1.43    -1.59    -1.26
+1979    -0.89    -1.02    -0.73
+1980    -3.34    -3.47    -3.19
+1981    -4.97    -5.09    -4.82
+1982    -6.06    -6.18    -5.91
+1983    -4.10    -4.22    -3.95
+1984    -2.73    -2.85    -2.58
+1985    -1.78    -1.89    -1.64
+1986    -1.12    -1.21    -0.99
+1987    -2.69    -2.77    -2.58
+1988    -3.76    -3.84    -3.67
+1989    -3.33    -3.40    -3.25
+1990    -3.03    -3.09    -2.96
+1991    -2.83    -2.88    -2.77
+1992    -1.86    -1.90    -1.80
+1993    -1.17    -1.21    -1.13
+1994    -0.70    -0.74    -0.66
+1995    -1.53    -1.56    -1.50
+1996    -0.97    -0.99    -0.94
+1997    -0.59    -0.61    -0.56
+1998    -0.33    -0.35    -0.31
+1999    -0.16    -0.17    -0.14
+2000    -0.04    -0.05    -0.02
+2001    -4.56    -4.57    -4.54
+2002    -7.50    -7.51    -7.49
+2003    -9.38    -9.38    -9.37
+2004    -6.43    -6.43    -6.42
+2005    -4.34    -4.35    -4.33
+2006    -2.88    -2.89    -2.87
+2007    -1.86    -1.86    -1.85
+2008    -1.15    -1.16    -1.15
+2009    -0.67    -0.67    -0.66
+2010    -0.35    -0.35    -0.34
+2011    -0.13    -0.14    -0.13
+2012     0.01     0.01     0.01
+2013    -1.69    -1.69    -1.69
+2014    -2.85    -2.85    -2.85
+2015    -3.65    -3.65    -3.65
+2016    -2.46    -2.46    -2.45
+2017    -1.63    -1.63    -1.62
+2018    -5.24    -5.24    -5.24
+2019    -7.59    -7.59    -7.59
+2020    -9.10    -9.10    -9.10
+2021    -6.19    -6.19    -6.19
+2022    -4.40    -4.40    -4.40
+2023    -3.15    -3.15    -3.15
+2024    -2.02    -2.02    -2.02
+2025    -1.25    -1.25    -1.25
+
+1997-2003 respecto de 1997 (modelo medio): anio | dif. log x100 | variacion % | S-W (sobrevivientes, Tabla 3)
+ 1997 |   0.00 |   0.00 |   0.00
+ 1998 |   0.26 |   0.26 |  -0.41
+ 1999 |   0.44 |   0.44 |  -0.24
+ 2000 |   0.55 |   0.55 |  -1.71
+ 2001 |  -3.97 |  -3.89 |  -3.49
+ 2002 |  -6.91 |  -6.67 |  -5.73
+ 2003 |  -8.78 |  -8.41 |   -
+
+PWT rtfpna, Argentina, 1970-2023 (54 anios en comun con el modelo)
+Correlacion en niveles (modelo medio vs ciclo HP lambda 100 de 100*log rtfpna): 0.570
+Correlacion en variaciones (diferencia anual del modelo medio vs diferencia anual de 100*log rtfpna): 0.370
+##### robustez_sigma_v3
+[> In path (line 109)
+[> In path (line 109)
+phi principal (sigma 0.8772) = 0.419499
+ sigma  | desvio innov. log A (efectivo / teorico) | quema  M   | phi recal. / TFP (e.e.) / Y / r con crisis | phi fijo 0.4195: caida / TFP (e.e.) / Y / r
+ 0.4000 | 0.1792 / 0.1824 |  160  2000 | 0.711268 / 3.641 (0.023) / 6.574 / 3.485 | 2.995 / 2.088 (0.013) / 3.799 / 3.763
+ 0.5600 | 0.2508 / 0.2554 |  160  2000 | 0.546653 / 3.380 (0.022) / 6.109 / 0.659 | 4.159 / 2.552 (0.016) / 4.633 / 0.804
+ 0.8772 | 0.3929 / 0.4000 |  150  2000 | 0.419499 / 2.988 (0.019) / 5.415 / -2.103 | 5.730 / 2.988 (0.019) / 5.415 / -2.103
+##### bks_v3
+[> In path (line 109)
+[> In path (line 109)
+BKS (rho 0.90, eta 4.84, 40 tipos, qmax 0.999). Persistencia efectiva de log z: 0.9000; desvio de las innovaciones de log A: 0.0441
+   EE sin crisis: interior; TFP 0.8646; r 8.097%; quema 190; M 8000
+   phi recalibrado 0.628780 (bks_estacionario.m): caida 5.730%, TFP 8.655% (e.e. 0.025), Y 15.275% (e.e. 0.040), r 10.467%; semilla indep. TFP 8.623%, Y 15.210%
+   phi fijo en el principal nuevo 0.419499: caida 3.884%, TFP 5.609% (e.e. 0.017), Y 10.044% (e.e. 0.028), r 9.510%
+##### esquinas_v3
+[> In path (line 109)
+[> In path (line 109)
+
+sigma 0,40 (version 2), varianza de largo plazo fija:
+ rho   tipo      j   r*(%)    intervalo (%)        res. paso_m  res. paso_m2  res. mercado
+ 0.80  esquina  26  3.6715  [3.0607, 3.6830]   1.54e-05     8.30e-15 (1)   0.0e+00
+ 0.84  esquina  25  3.4274  [3.3189, 3.9652]   7.66e-04     8.61e-15 (1)   1.8e-16
+ 0.87  esquina  24  3.6297  [3.5983, 4.2705]   9.59e-04     7.96e-15 (1)   3.5e-16
+
+sigma 0.8772 (principal v3), varianza de largo plazo fija:
+ rho   tipo      j   r*(%)    intervalo (%)        res. paso_m  res. paso_m2  res. mercado
+ 0.75  interior  (residuo 9.9e-11, 150 iteraciones)
+ 0.76  interior  (residuo 9.0e-11, 150 iteraciones)
+ 0.77  interior  (residuo 9.3e-11, 149 iteraciones)
+ 0.78  interior  (residuo 9.7e-11, 148 iteraciones)
+ 0.79  interior  (residuo 8.7e-11, 148 iteraciones)
+ 0.80  interior  (residuo 9.1e-11, 147 iteraciones)
+ 0.81  interior  (residuo 9.3e-11, 146 iteraciones)
+ 0.82  interior  (residuo 9.7e-11, 145 iteraciones)
+ 0.83  interior  (residuo 8.7e-11, 145 iteraciones)
+ 0.84  interior  (residuo 9.9e-11, 146 iteraciones)
+ 0.85  interior  (residuo 9.2e-11, 143 iteraciones)
+ 0.86  interior  (residuo 9.7e-11, 142 iteraciones)
+ 0.87  interior  (residuo 9.7e-11, 141 iteraciones)
+ 0.88  interior  (residuo 8.8e-11, 141 iteraciones)
+ 0.89  interior  (residuo 8.7e-11, 140 iteraciones)
+ 0.90  interior  (residuo 9.8e-11, 139 iteraciones)
+ 0.91  interior  (residuo 9.3e-11, 138 iteraciones)
+ 0.92  interior  (residuo 9.0e-11, 137 iteraciones)
+ 0.93  interior  (residuo 8.5e-11, 136 iteraciones)
+ 0.94  esquina  17  -0.5927  [-0.9192, -0.3343]   4.25e-04     7.46e-15 (1)   1.8e-16
+ 0.95  interior  (residuo 8.8e-11, 132 iteraciones)
+ 0.96  interior  (residuo 9.9e-11, 128 iteraciones)
+ 0.97  interior  (residuo 8.3e-11, 133 iteraciones)

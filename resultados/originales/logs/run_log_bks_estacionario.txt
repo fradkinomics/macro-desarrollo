@@ -1,0 +1,11 @@
+[> In path (line 109)
+[> In path (line 109)
+BKS (rho 0.90, eta 4.84, 40 tipos, qmax 0.999)
+   EE sin crisis: interior, 184 iter; residuo ley 9.0e-11; K 5.948357; TFP 0.8646082; Y 3.2882015; r 8.0968%
+   Acoplamiento (phi 0.7113, 1000 pares, 600 anios): primer cruce mediana 171, p95 180, max 189; vuelve a subir en 5 pares (dist. max posterior 1.1e-08); ultimo anio sobre tol: max 189
+   Acoplamiento (phi 0.6288, 1000 pares, 600 anios): primer cruce mediana 171, p95 179, max 187; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 187
+   Quema 190; M = 8000
+   phi fijo 0.7113: caida 6.408%, perdida TFP 9.902% (e.e. 0.027), Y 17.375% (e.e. 0.044), r 10.894%
+   phi recalibrado 0.628780: caida 5.7300% (error vs blanco 1.2e-07 pp), perdida TFP 8.655% (e.e. 0.025), Y 15.275% (e.e. 0.040), r 10.467%
+   semilla independiente: caida 5.765%, perdida TFP 8.623% (e.e. 0.024), Y 15.210%
+   Comparacion: procedimiento anterior (main_rep573.m, 5.500 anios, phi principal 0,717 -> 0,632): perdida TFP 8,47%, Y 14,97%

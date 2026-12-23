@@ -1,0 +1,4 @@
+BKS (rho 0.90, eta 4.84, 40 tipos, qmax 0.999). Persistencia efectiva de log z: 0.9000; desvio de las innovaciones de log A: 0.0441
+   EE sin crisis: interior; TFP 0.8646; r 8.097%; quema 190; M 8000
+   phi recalibrado 0.628780 (bks_estacionario.m): caida 5.730%, TFP 8.655% (e.e. 0.025), Y 15.275% (e.e. 0.040), r 10.467%; semilla indep. TFP 8.623%, Y 15.210%
+   phi fijo en el principal nuevo 0.419499: caida 3.884%, TFP 5.609% (e.e. 0.017), Y 10.044% (e.e. 0.028), r 9.510%
