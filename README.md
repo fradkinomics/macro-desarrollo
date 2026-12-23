@@ -25,7 +25,9 @@ run_all('completa')    % rehace todo desde los datos, sin archivos intermedios
 |---|---|---|
 | Toma de `resultados/originales/` | φ, la quema y las robusteces recalibradas (`resultados_robustez_sigma_v2.mat`, `resultados_bks_estacionario.mat`) y las seis partes de la grilla de ρ | Nada; los originales solo se usan para comparar al final |
 | Vuelve a calcular | Estado estacionario, resultado principal, trayectoria, columnas con φ fijo de σ y BKS, consolidación de ρ, tablas y figuras | Además, la calibración externa, los episodios de crisis, φ y las robusteces |
-| Duración en una notebook | 40 segundos | Entre 30 y 45 minutos (estimada; verificación en curso) |
+| Duración en una notebook | 40 segundos | Unos 35 minutos (estimada; ver nota) |
+
+Nota: las dos modalidades se verificaron desde una carpeta limpia y coinciden con las corridas definitivas. El registro de la completa, en `resultados/verificacion/completa/registro_corrida.txt`, marca más de 13 horas porque la computadora entró en suspensión durante una de las simulaciones. Los 35 minutos descuentan esa pausa.
 
 Los resultados quedan en `resultados/reproduccion/<modalidad>/`, que se vacía al empezar. El último paso escribe `verificacion.txt`, que compara cada resultado con la corrida definitiva y con las cifras del paper. No hace falta correr ningún script a mano.
 

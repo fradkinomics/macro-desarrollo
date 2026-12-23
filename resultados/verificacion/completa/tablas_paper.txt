@@ -1,0 +1,24 @@
+TABLA 1. Parametros
+alpha 0.456 | delta 0.0364 | beta 0.822590 | lambda 1.144 | rho 0.90 | sigma 0.877193 | q 0.25 | phi 0.419499
+
+TABLA 2. Episodios (perdidas: salida_comparar_calibracion.txt)
+ inicio  d     s      f_i (%)
+  1975   1   0.405   16.99
+  1980   3   0.671   10.43
+  1987   2   0.350    7.63
+  1989   3   0.225    3.25
+  1995   1   0.103    4.32
+  2001   3   1.000   16.58
+  2013   3   0.446    6.67
+  2018   3   0.942   15.43
+  2022   2   0.047    1.00
+
+TABLA 3. Perdida de largo plazo (%)
+Especificacion             | phi fijo: TFP  Producto | phi recal.  TFP  Producto  Tasa real
+Principal                  |          2.99      5.42 |    0.4195  2.99      5.42      -2.10
+Persistencia rho = 0.75    |          1.49      2.70 |    0.6155  2.27      4.11      -2.66
+Persistencia rho = 0.85    |          2.31      4.20 |    0.4794  2.66      4.84      -2.40
+Persistencia rho = 0.97    |          4.50      8.09 |    0.3434  3.63      6.56      -0.56
+Dispersion sigma = 0.40    |          2.09      3.80 |    0.7113  3.64      6.57       3.49
+Dispersion sigma = 0.56    |          2.55      4.63 |    0.5467  3.38      6.11       0.66
+Proceso de BKS             |          5.61     10.04 |    0.6288  8.65     15.28      10.47

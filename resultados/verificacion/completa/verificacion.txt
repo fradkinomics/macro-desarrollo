@@ -1,0 +1,42 @@
+Resultado                                       reproducido       original       dif. 
+phi                                              0.41949920     0.41949920    0.0e+00 OK
+Perdida de TFP                                   0.02987500     0.02987500    0.0e+00 OK
+Error estandar de la perdida de TFP              0.00019327     0.00019327    0.0e+00 OK
+Perdida de producto                              0.05415060     0.05415060    0.0e+00 OK
+Tasa real con crisis                            -0.02102901    -0.02102901    0.0e+00 OK
+Caida en episodios 2001-03                       0.05730000     0.05730000    0.0e+00 OK
+TFP sin crisis                                   0.55455080     0.55455080    0.0e+00 OK
+Quema (anios)                                  150.00000000   150.00000000    0.0e+00 OK
+Economias                                     2000.00000000  2000.00000000    0.0e+00 OK
+Perdida de TFP, semilla independiente            0.02982261     0.02982261    0.0e+00 OK
+Estado estacionario W (norma 1 de la dif.)       0.00000000     0.00000000    0.0e+00 OK
+Ejercicio ilustrativo (max. dif., %)             0.00000000     0.00000000    0.0e+00 OK
+Sensibilidad a rho: numero de filas             23.00000000    23.00000000    0.0e+00 OK
+Sensibilidad a rho (max. dif. de la tabla)       0.00000000     0.00000000    0.0e+00 OK
+sigma 0.4000: phi                                0.71126778     0.71126778    0.0e+00 OK
+sigma 0.4000: TFP, phi recal.                    0.03641115     0.03641115    0.0e+00 OK
+sigma 0.4000: TFP, phi fijo                      0.02088346     0.02088346    0.0e+00 OK
+sigma 0.5600: phi                                0.54665281     0.54665281    0.0e+00 OK
+sigma 0.5600: TFP, phi recal.                    0.03379704     0.03379704    0.0e+00 OK
+sigma 0.5600: TFP, phi fijo                      0.02552349     0.02552349    0.0e+00 OK
+sigma 0.8772: phi                                0.41949920     0.41949920    0.0e+00 OK
+sigma 0.8772: TFP, phi recal.                    0.02987500     0.02987500    0.0e+00 OK
+sigma 0.8772: TFP, phi fijo                      0.02987500     0.02987500    0.0e+00 OK
+BKS: phi                                         0.62878029     0.62878029    0.0e+00 OK
+BKS: TFP, phi recal.                             0.08654720     0.08654720    0.0e+00 OK
+BKS: TFP, phi fijo                               0.05609412     0.05609412    0.0e+00 OK
+Trayectoria historica (0 = texto identico)       0.00000000     0.00000000    0.0e+00 OK
+
+Cifras del paper
+phi = 0,419499                                     0.419499       0.419499            OK
+Perdida de TFP 2,99%                               2.987500       2.990000            OK
+Perdida de producto 5,42%                          5.415060       5.420000            OK
+TFP sin crisis 55,5%                              55.455080      55.500000            OK
+TFP con crisis 53,8%                              53.798359      53.800000            OK
+TFP, riqueza sin relacion con z 37,1%             37.085437      37.100000            OK
+z_hat/z_bar 0,07                                   0.074129       0.070000            OK
+z_hat/z_bar 0,32 (sigma 0,40)                      0.321944       0.320000            OK
+Deja de producir, minimo entre 12% y 13%          12.054767      12.500000            OK
+Deja de producir, maximo entre 12% y 13%          12.893084      12.500000            OK
+
+VERIFICACION: TODO COINCIDE

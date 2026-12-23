@@ -1,0 +1,20 @@
+Fila 1: "Total general"
+Fila 2: "Actividades inmobiliarias, empresariales y de alquiler"
+Fila 3: "Administración pública y defensa; planes de seguridad social de afiliación obligatoria"
+Peso en el VAB (prom. 2016-2025): inmobiliarias 0.117, adm. publica 0.080
+EEB/VAB de inmobiliarias (prom.): 0.579; EEB de adm. publica: 0.0 (cero)
+
+Anio  alpha_emp  alpha_emp2  VAB_emp/VAB  Ky_emp2   D/K techo  D/K piso  lam techo  lam piso
+2016   0.4116     0.4642      0.8898     1.5280    0.1085    0.0451    1.1217    1.0472
+2017   0.4005     0.4517      0.8832     1.5115    0.1180    0.0497    1.1338    1.0523
+2018   0.4396     0.4916      0.8792     1.6478    0.1524    0.0523    1.1798    1.0552
+2019   0.4505     0.5031      0.8803     1.7852    0.1468    0.0398    1.1721    1.0414
+2020   0.4530     0.5062      0.8836     2.0385    0.1309    0.0311    1.1506    1.0321
+2021   0.5041     0.5576      0.8879     1.8705    0.1242    0.0299    1.1418    1.0308
+2022   0.4955     0.5486      0.8885     1.9255    0.1029    0.0277    1.1147    1.0285
+2023   0.4845     0.5393      0.8933     1.8943    0.1284    0.0300    1.1473    1.0309
+2024   0.4836     0.5328      0.8882     2.0052    0.1171    0.0324    1.1326    1.0335
+2025   0.4382     0.4847      0.8596     1.8879    0.1272    0.0432    1.1458    1.0452
+Promedio 2016-2025: alpha_emp 0.4561, alpha_emp2 (sin adm. pub.) 0.5080, Ky_emp2 1.8094
+Promedio 2016-2025: lambda techo 1.1440, piso 1.0397
+beta implicito (formula F, delta 0.0364): con alpha_emp 0.8226; con alpha_emp2 0.8036

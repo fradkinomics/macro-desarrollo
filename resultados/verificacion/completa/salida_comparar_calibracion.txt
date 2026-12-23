@@ -1,0 +1,21 @@
+Parametro                                 datos       modelo
+alpha                                  0.456119     0.456000  OK
+delta                                  0.036368     0.036400  OK
+K/Y del sector empresario              1.809444     1.809000  OK
+K/Y sobre valor agregado total         1.598380     1.598000  OK
+lambda                                 1.144005     1.144000  OK
+beta (de alpha, delta y K/Y)        0.822590
+
+Episodio  perdida   s (datos)  s (modelo)  d
+1975        28.8      0.4055     0.4050  1  OK
+1980        47.7      0.6709     0.6710  3  OK
+1987        24.9      0.3503     0.3500  2  OK
+1989        16.0      0.2246     0.2250  3  OK
+1995         2.9      0.1026     0.1030  1  OK
+2001        71.1      1.0000     1.0000  3  OK
+2013        31.7      0.4453     0.4460  3  OK
+2018        67.0      0.9420     0.9420  3  OK
+2022         3.4      0.0473     0.0473  2  OK
+
+q = 9/(48 - 12) = 0.2500
+CALIBRACION EXTERNA: coincide con cfg_principal.m

@@ -1,0 +1,34 @@
+
+--- sigma = 0.4000: desvio estacionario de log z sin truncar 0.9177; en la grilla: media -0.1158, desvio 0.8204 (89.4% del teorico)
+    z_max/z_mediana = 5.082; masa en el tipo mas alto 0.0073
+sigma = 0.4000
+   EE sin crisis: interior, 146 iter; residuo ley 8.8e-11; K 5.298392; TFP 0.6879328; Y 2.9289066; r 4.4753%
+   Acoplamiento (phi 0.7113, 1000 pares, 600 anios): primer cruce mediana 134, p95 143, max 152; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 152
+   Acoplamiento (phi 0.7113, 1000 pares, 600 anios): primer cruce mediana 135, p95 144, max 151; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 151
+   Quema 160; M = 2000
+   phi fijo 0.7113: caida 5.730%, perdida TFP 3.641% (e.e. 0.023), Y 6.574% (e.e. 0.038), r 3.485%
+   phi recalibrado 0.711268: caida 5.7300% (error vs blanco -2.0e-08 pp), perdida TFP 3.641% (e.e. 0.023), Y 6.574% (e.e. 0.038), r 3.485%
+   semilla independiente: caida 5.726%, perdida TFP 3.601% (e.e. 0.022), Y 6.508%
+
+--- sigma = 0.5600: desvio estacionario de log z sin truncar 1.2847; en la grilla: media -0.1622, desvio 1.1485 (89.4% del teorico)
+    z_max/z_mediana = 9.738; masa en el tipo mas alto 0.0073
+sigma = 0.5600
+   EE sin crisis: interior, 143 iter; residuo ley 9.3e-11; K 7.511542; TFP 0.6315800; Y 4.1523171; r 1.4335%
+   Acoplamiento (phi 0.7113, 1000 pares, 600 anios): primer cruce mediana 129, p95 137, max 144; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 144
+   Acoplamiento (phi 0.5438, 1000 pares, 600 anios): primer cruce mediana 128, p95 136, max 152; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 152
+   Acoplamiento (phi 0.5467, 1000 pares, 600 anios): primer cruce mediana 128, p95 136, max 154; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 154
+   Quema 160; M = 2000
+   phi fijo 0.7113: caida 8.154%, perdida TFP 4.518% (e.e. 0.029), Y 8.121% (e.e. 0.048), r 0.507%
+   phi recalibrado 0.546653: caida 5.7300% (error vs blanco -7.3e-08 pp), perdida TFP 3.380% (e.e. 0.022), Y 6.109% (e.e. 0.036), r 0.659%
+   semilla independiente: caida 5.725%, perdida TFP 3.343% (e.e. 0.021), Y 6.050%
+
+--- sigma = 0.8772: desvio estacionario de log z sin truncar 2.0124; en la grilla: media -0.2540, desvio 1.7991 (89.4% del teorico)
+    z_max/z_mediana = 35.348; masa en el tipo mas alto 0.0073
+sigma = 0.8772
+   EE sin crisis: interior, 139 iter; residuo ley 9.8e-11; K 16.131259; TFP 0.5545508; Y 8.9172245; r -1.7714%
+   Acoplamiento (phi 0.7113, 1000 pares, 600 anios): primer cruce mediana 123, p95 129, max 146; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 146
+   Acoplamiento (phi 0.4195, 1000 pares, 600 anios): primer cruce mediana 122, p95 129, max 142; vuelve a subir en 0 pares (dist. max posterior 1.0e-08); ultimo anio sobre tol: max 142
+   Quema 150; M = 2000
+   phi fijo 0.7113: caida 11.526%, perdida TFP 5.355% (e.e. 0.035), Y 9.594% (e.e. 0.058), r -2.290%
+   phi recalibrado 0.419499: caida 5.7300% (error vs blanco -1.7e-07 pp), perdida TFP 2.988% (e.e. 0.019), Y 5.415% (e.e. 0.033), r -2.103%
+   semilla independiente: caida 5.734%, perdida TFP 2.982% (e.e. 0.020), Y 5.408%
